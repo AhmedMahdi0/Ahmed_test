@@ -1,0 +1,12 @@
+{
+ "slug": "shadow-duel",
+ "en": "Shadow Duel",
+ "cn": "影子对决",
+ "based_on": "hd-2d",
+ "borrows": ["silhouette-rhythm", "stick-explainer"],
+ "size": "1080x1920",
+ "library_version": "439b98a",
+ "created": "2026-12-19",
+ "line": "A toon-shaded diorama duel between a hero with an ember scarf and the smoke-and-teal copy of their old self.",
+ "line_cn": "卡通渲染的低多边形舞台上，围着火红围巾的你与烟雾青光的旧我对决。"
+}
