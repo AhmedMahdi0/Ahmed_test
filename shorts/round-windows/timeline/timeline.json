@@ -1,0 +1,560 @@
+{
+ "duration": 63.5,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "window_open",
+   "start": 0,
+   "end": 9.613,
+   "narration": 1,
+   "camera": "still, slow drift; outline traced"
+  },
+  {
+   "id": "exterior",
+   "start": 9.613,
+   "end": 13.331,
+   "narration": 2,
+   "camera": "side view, clouds scroll"
+  },
+  {
+   "id": "xsection",
+   "start": 13.331,
+   "end": 18.35,
+   "narration": 3,
+   "camera": "cross-section, still"
+  },
+  {
+   "id": "breathe",
+   "start": 18.35,
+   "end": 26.745,
+   "narration": 4,
+   "camera": "side view, still"
+  },
+  {
+   "id": "panel",
+   "start": 26.745,
+   "end": 32.92,
+   "narration": 5,
+   "camera": "panel front view"
+  },
+  {
+   "id": "compare",
+   "start": 32.92,
+   "end": 39.452,
+   "narration": 6,
+   "camera": "split: sharp above, rounded below"
+  },
+  {
+   "id": "crack",
+   "start": 39.452,
+   "end": 45.567,
+   "narration": 7,
+   "camera": "push in on the sharp corner"
+  },
+  {
+   "id": "blueprint",
+   "start": 45.567,
+   "end": 54.763,
+   "narration": 8,
+   "camera": "drawing, magnifier moves"
+  },
+  {
+   "id": "window_end",
+   "start": 54.763,
+   "end": 63.5,
+   "narration": 9,
+   "camera": "back to the opening window"
+  }
+ ],
+ "cues": {
+  "trace": 4.96,
+  "traceEnd": 6.474,
+  "why": 7.05,
+  "pull": 8.332,
+  "atHeight": 9.713,
+  "thin": 12.297,
+  "pumped": 14.372,
+  "pushing": 15.762,
+  "balloon": 17.888,
+  "flight1": 18.45,
+  "stretches": 20.107,
+  "landing": 21.747,
+  "thousands": 23.836,
+  "cycles": 26.192,
+  "cut": 27.083,
+  "stress": 29.625,
+  "around": 32.056,
+  "sharp": 33.341,
+  "point": 35.776,
+  "curve": 36.951,
+  "evenly": 38.891,
+  "trouble": 41.059,
+  "crack": 42.308,
+  "grows": 43.599,
+  "cycle": 45.115,
+  "hardway": 47.082,
+  "fifties": 48.167,
+  "traced": 49.942,
+  "corners": 53.043,
+  "cutouts": 54.229,
+  "decoration": 56.269,
+  "handles": 58.904,
+  "fly": 60.86,
+  "follow": 61.453,
+  "finger": 62.614
+ },
+ "sfx": [
+  {
+   "sound": "cabin_hum",
+   "t": 0,
+   "until": 9.613,
+   "gain": 0.5
+  },
+  {
+   "sound": "sparkle",
+   "t": 4.96,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "pop",
+   "t": 7.05,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "whoosh",
+   "t": 8.332,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "wind",
+   "t": 9.613,
+   "until": 13.331,
+   "gain": 0.6
+  },
+  {
+   "sound": "hiss",
+   "t": 14.372,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "creak",
+   "t": 20.107,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "creak",
+   "t": 22.914,
+   "until": null,
+   "gain": 0.7
+  },
+  {
+   "sound": "ticks",
+   "t": 23.836,
+   "until": 26.645,
+   "gain": 1
+  },
+  {
+   "sound": "cut",
+   "t": 27.083,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "hot",
+   "t": 33.341,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "smooth",
+   "t": 36.951,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "crackle",
+   "t": 42.308,
+   "until": 45.467,
+   "gain": 1
+  },
+  {
+   "sound": "stamp",
+   "t": 48.167,
+   "until": null,
+   "gain": 1
+  },
+  {
+   "sound": "chime",
+   "t": 62.714,
+   "until": null,
+   "gain": 1
+  }
+ ],
+ "captions": [
+  {
+   "start": 0.3,
+   "end": 1.201,
+   "text": "Look closely at"
+  },
+  {
+   "start": 1.201,
+   "end": 1.876,
+   "text": "an airplane"
+  },
+  {
+   "start": 1.876,
+   "end": 2.634,
+   "text": "window"
+  },
+  {
+   "start": 2.634,
+   "end": 3.379,
+   "text": "The glass"
+  },
+  {
+   "start": 3.379,
+   "end": 4.112,
+   "text": "the frame"
+  },
+  {
+   "start": 4.112,
+   "end": 4.96,
+   "text": "the panel"
+  },
+  {
+   "start": 4.96,
+   "end": 5.969,
+   "text": "not one sharp"
+  },
+  {
+   "start": 5.969,
+   "end": 6.837,
+   "text": "corner"
+  },
+  {
+   "start": 6.837,
+   "end": 7.69,
+   "text": "So why that"
+  },
+  {
+   "start": 7.69,
+   "end": 8.332,
+   "text": "shape?"
+  },
+  {
+   "start": 8.332,
+   "end": 9.151,
+   "text": "Pull back to the"
+  },
+  {
+   "start": 9.151,
+   "end": 9.713,
+   "text": "cabin"
+  },
+  {
+   "start": 9.713,
+   "end": 10.288,
+   "text": "At cruising"
+  },
+  {
+   "start": 10.288,
+   "end": 10.762,
+   "text": "height"
+  },
+  {
+   "start": 10.762,
+   "end": 11.672,
+   "text": "the air outside"
+  },
+  {
+   "start": 11.672,
+   "end": 12.582,
+   "text": "is far too thin"
+  },
+  {
+   "start": 12.582,
+   "end": 13.431,
+   "text": "to breathe"
+  },
+  {
+   "start": 13.431,
+   "end": 14.372,
+   "text": "So the cabin is"
+  },
+  {
+   "start": 14.372,
+   "end": 15.254,
+   "text": "pumped full of"
+  },
+  {
+   "start": 15.254,
+   "end": 15.762,
+   "text": "air"
+  },
+  {
+   "start": 15.762,
+   "end": 16.572,
+   "text": "pushing outward"
+  },
+  {
+   "start": 16.572,
+   "end": 17.483,
+   "text": "on the whole hull"
+  },
+  {
+   "start": 17.483,
+   "end": 18.45,
+   "text": "like a balloon"
+  },
+  {
+   "start": 18.45,
+   "end": 19.353,
+   "text": "Every flight"
+  },
+  {
+   "start": 19.353,
+   "end": 20.107,
+   "text": "the fuselage"
+  },
+  {
+   "start": 20.107,
+   "end": 21.151,
+   "text": "stretches a tiny"
+  },
+  {
+   "start": 21.151,
+   "end": 21.747,
+   "text": "bit"
+  },
+  {
+   "start": 21.747,
+   "end": 22.704,
+   "text": "Every landing"
+  },
+  {
+   "start": 22.704,
+   "end": 23.836,
+   "text": "it relaxes"
+  },
+  {
+   "start": 23.836,
+   "end": 24.56,
+   "text": "Thousands of"
+  },
+  {
+   "start": 24.56,
+   "end": 25.369,
+   "text": "flights"
+  },
+  {
+   "start": 25.369,
+   "end": 26.192,
+   "text": "thousands of"
+  },
+  {
+   "start": 26.192,
+   "end": 26.845,
+   "text": "cycles"
+  },
+  {
+   "start": 26.845,
+   "end": 27.916,
+   "text": "Now cut a window"
+  },
+  {
+   "start": 27.916,
+   "end": 28.868,
+   "text": "into that metal"
+  },
+  {
+   "start": 28.868,
+   "end": 29.438,
+   "text": "skin"
+  },
+  {
+   "start": 29.438,
+   "end": 29.952,
+   "text": "The stress"
+  },
+  {
+   "start": 29.952,
+   "end": 30.7,
+   "text": "flowing through"
+  },
+  {
+   "start": 30.7,
+   "end": 31.495,
+   "text": "the panel has to"
+  },
+  {
+   "start": 31.495,
+   "end": 32.384,
+   "text": "find a way around"
+  },
+  {
+   "start": 32.384,
+   "end": 33.02,
+   "text": "the hole"
+  },
+  {
+   "start": 33.02,
+   "end": 34.191,
+   "text": "At a sharp corner"
+  },
+  {
+   "start": 34.191,
+   "end": 35.181,
+   "text": "it crowds into"
+  },
+  {
+   "start": 35.181,
+   "end": 36.445,
+   "text": "one tiny point"
+  },
+  {
+   "start": 36.445,
+   "end": 37.456,
+   "text": "Around a curve"
+  },
+  {
+   "start": 37.456,
+   "end": 38.353,
+   "text": "it spreads out"
+  },
+  {
+   "start": 38.353,
+   "end": 39.552,
+   "text": "far more evenly"
+  },
+  {
+   "start": 39.552,
+   "end": 40.252,
+   "text": "That crowded"
+  },
+  {
+   "start": 40.252,
+   "end": 41.059,
+   "text": "point is where"
+  },
+  {
+   "start": 41.059,
+   "end": 42.14,
+   "text": "trouble starts"
+  },
+  {
+   "start": 42.14,
+   "end": 43.206,
+   "text": "A crack too small"
+  },
+  {
+   "start": 43.206,
+   "end": 44.104,
+   "text": "to see grows a"
+  },
+  {
+   "start": 44.104,
+   "end": 45.115,
+   "text": "little with every"
+  },
+  {
+   "start": 45.115,
+   "end": 45.667,
+   "text": "cycle"
+  },
+  {
+   "start": 45.667,
+   "end": 46.61,
+   "text": "Engineers learned"
+  },
+  {
+   "start": 46.61,
+   "end": 47.826,
+   "text": "this the hard way"
+  },
+  {
+   "start": 47.826,
+   "end": 49.17,
+   "text": "In the 1950s"
+  },
+  {
+   "start": 49.17,
+   "end": 49.942,
+   "text": "investigators"
+  },
+  {
+   "start": 49.942,
+   "end": 50.769,
+   "text": "traced fatigue"
+  },
+  {
+   "start": 50.769,
+   "end": 51.485,
+   "text": "cracks in an"
+  },
+  {
+   "start": 51.485,
+   "end": 52.036,
+   "text": "early jet"
+  },
+  {
+   "start": 52.036,
+   "end": 53.043,
+   "text": "airliner to the"
+  },
+  {
+   "start": 53.043,
+   "end": 53.852,
+   "text": "corners of its"
+  },
+  {
+   "start": 53.852,
+   "end": 54.863,
+   "text": "window cutouts"
+  },
+  {
+   "start": 54.863,
+   "end": 55.848,
+   "text": "So that curve"
+  },
+  {
+   "start": 55.848,
+   "end": 57.395,
+   "text": "isn't decoration"
+  },
+  {
+   "start": 57.395,
+   "end": 58.25,
+   "text": "It's part of how"
+  },
+  {
+   "start": 58.25,
+   "end": 58.904,
+   "text": "the aircraft"
+  },
+  {
+   "start": 58.904,
+   "end": 60.022,
+   "text": "handles stress"
+  },
+  {
+   "start": 60.022,
+   "end": 61.453,
+   "text": "Next time you fly"
+  },
+  {
+   "start": 61.453,
+   "end": 62.098,
+   "text": "follow it with"
+  },
+  {
+   "start": 62.098,
+   "end": 63.214,
+   "text": "your finger"
+  }
+ ]
+}

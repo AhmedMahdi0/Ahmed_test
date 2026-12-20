@@ -1,0 +1,4 @@
+# Generated outputs: rebuild them with the commands in README.md
+renders/
+audio/stems/
+audio/*.wav

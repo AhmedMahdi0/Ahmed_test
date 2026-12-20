@@ -1,0 +1,19 @@
+{
+ "voice": {
+  "lufs": -15.0,
+  "true_peak_dbfs": -0.5
+ },
+ "music": {
+  "lufs": -33.0,
+  "true_peak_dbfs": -21.7
+ },
+ "sfx": {
+  "lufs": -24.0,
+  "true_peak_dbfs": -1.1
+ },
+ "mix": {
+  "lufs": -15.3,
+  "true_peak_dbfs": -1.1
+ },
+ "music_below_voice_lu": 18.0
+}

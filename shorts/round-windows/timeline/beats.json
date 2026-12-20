@@ -1,0 +1,48 @@
+{
+ "_about": "The one editable timeline. Times are cues into timeline/voice.json: L3 = start of line 3, L3> = its end, L2:at = start of the first word 'at' in line 2, L4:every#2 = second 'every', a trailing > means the word's end, +0.2 / -0.1 shift in seconds. Scenes, labels, captions and sound effects all read from here.",
+ "fps": 30,
+ "duration": 63.5,
+ "internal": [270, 480],
+ "output": [1080, 1920],
+ "transition_seconds": 0.27,
+ "scenes": [
+  {"id": "window_open", "from": "0",        "to": "L2:at-0.1", "narration": 1, "camera": "still, slow drift; outline traced", "transition": "dither"},
+  {"id": "exterior",    "from": "L2:at-0.1", "to": "L3-0.1",    "narration": 2, "camera": "side view, clouds scroll", "transition": "dither"},
+  {"id": "xsection",    "from": "L3-0.1",    "to": "L4-0.1",    "narration": 3, "camera": "cross-section, still", "transition": "dither"},
+  {"id": "breathe",     "from": "L4-0.1",    "to": "L5-0.1",    "narration": 4, "camera": "side view, still", "transition": "dither"},
+  {"id": "panel",       "from": "L5-0.1",    "to": "L6-0.1",    "narration": 5, "camera": "panel front view", "transition": "dither"},
+  {"id": "compare",     "from": "L6-0.1",    "to": "L7-0.1",    "narration": 6, "camera": "split: sharp above, rounded below", "transition": "dither"},
+  {"id": "crack",       "from": "L7-0.1",    "to": "L8-0.1",    "narration": 7, "camera": "push in on the sharp corner", "transition": "dither"},
+  {"id": "blueprint",   "from": "L8-0.1",    "to": "L9-0.1",    "narration": 8, "camera": "drawing, magnifier moves", "transition": "dither"},
+  {"id": "window_end",  "from": "L9-0.1",    "to": "END",       "narration": 9, "camera": "back to the opening window", "transition": "none"}
+ ],
+ "cues": {
+  "trace": "L1:not", "traceEnd": "L1:corner>", "why": "L1:why",
+  "pull": "L2:pull", "atHeight": "L2:at", "thin": "L2:thin",
+  "pumped": "L3:pumped", "pushing": "L3:pushing", "balloon": "L3:balloon",
+  "flight1": "L4:every", "stretches": "L4:stretches", "landing": "L4:every#2", "thousands": "L4:thousands", "cycles": "L4:cycles",
+  "cut": "L5:cut", "stress": "L5:stress", "around": "L5:around",
+  "sharp": "L6:sharp", "point": "L6:point", "curve": "L6:curve", "evenly": "L6:evenly",
+  "trouble": "L7:trouble", "crack": "L7:crack", "grows": "L7:grows", "cycle": "L7:cycle",
+  "hardway": "L8:hard", "fifties": "L8:1950s", "traced": "L8:traced", "corners": "L8:corners", "cutouts": "L8:cutouts",
+  "decoration": "L9:decoration", "handles": "L9:handles", "fly": "L9:fly", "follow": "L9:follow", "finger": "L9:finger>"
+ },
+ "sfx": [
+  {"sound": "cabin_hum", "at": "0",          "until": "L2:at-0.1", "gain": 0.5},
+  {"sound": "sparkle",   "at": "L1:not"},
+  {"sound": "pop",       "at": "L1:why"},
+  {"sound": "whoosh",    "at": "L2:pull"},
+  {"sound": "wind",      "at": "L2:at-0.1",  "until": "L3-0.1", "gain": 0.6},
+  {"sound": "hiss",      "at": "L3:pumped"},
+  {"sound": "creak",     "at": "L4:stretches"},
+  {"sound": "creak",     "at": "L4:relaxes", "gain": 0.7},
+  {"sound": "ticks",     "at": "L4:thousands", "until": "L5-0.2"},
+  {"sound": "cut",       "at": "L5:cut"},
+  {"sound": "hot",       "at": "L6:sharp"},
+  {"sound": "smooth",    "at": "L6:curve"},
+  {"sound": "crackle",   "at": "L7:crack",   "until": "L8-0.2"},
+  {"sound": "stamp",     "at": "L8:1950s"},
+  {"sound": "chime",     "at": "L9:finger>+0.1"}
+ ],
+ "music": {"style": "original chiptune bed, made in audio/mix.py", "level_below_voice_lu": 18}
+}
