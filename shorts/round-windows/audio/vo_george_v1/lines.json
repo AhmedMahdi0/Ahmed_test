@@ -1,0 +1,53 @@
+{
+ "voice": "George - Warm, Captivating Storyteller (ElevenLabs, via vidIQ)",
+ "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+ "vidiq_job": "job_caa21590-0ec2-4b1d-8071-ac66a501a6c1",
+ "credits": 14,
+ "lines": [
+  {
+   "text": "Look closely at an airplane window. The glass, the frame, the panel... not one sharp corner. So why that shape?",
+   "startSeconds": 0,
+   "durationSeconds": 8.986122
+  },
+  {
+   "text": "Pull back to the cabin. At cruising height, the air outside is far too thin to breathe.",
+   "startSeconds": 8.986122,
+   "durationSeconds": 5.720816
+  },
+  {
+   "text": "So the cabin is pumped full of air, pushing outward on the whole hull like a balloon.",
+   "startSeconds": 14.706939,
+   "durationSeconds": 5.564082
+  },
+  {
+   "text": "Every flight, the fuselage stretches a tiny bit. Every landing, it relaxes. Thousands of flights... thousands of cycles.",
+   "startSeconds": 20.27102,
+   "durationSeconds": 9.482449
+  },
+  {
+   "text": "Now cut a window into that metal skin. The stress flowing through the panel has to find a way around the hole.",
+   "startSeconds": 29.753469,
+   "durationSeconds": 7.000816
+  },
+  {
+   "text": "At a sharp corner, it crowds into one tiny point. Around a curve, it spreads out far more evenly.",
+   "startSeconds": 36.754286,
+   "durationSeconds": 7.392653
+  },
+  {
+   "text": "That crowded point is where trouble starts. A crack too small to see grows a little with every cycle.",
+   "startSeconds": 44.146939,
+   "durationSeconds": 6.922449
+  },
+  {
+   "text": "Engineers learned this the hard way. In the 1950s, investigators traced fatigue cracks in an early jet airliner to the corners of its window cutouts.",
+   "startSeconds": 51.069388,
+   "durationSeconds": 10.370612
+  },
+  {
+   "text": "So that curve isn't decoration. It's part of how the aircraft handles stress. Next time you fly... follow it with your finger.",
+   "startSeconds": 61.44,
+   "durationSeconds": 8.907755
+  }
+ ]
+}
