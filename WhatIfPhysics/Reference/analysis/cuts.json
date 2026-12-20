@@ -1,0 +1,79 @@
+[
+  {
+    "shot": 1,
+    "start": 0.0,
+    "end": 5.5,
+    "length": 5.5,
+    "frame": "c_0000.jpg"
+  },
+  {
+    "shot": 2,
+    "start": 5.5,
+    "end": 12.567,
+    "length": 7.067,
+    "frame": "c_0001.jpg"
+  },
+  {
+    "shot": 3,
+    "start": 12.567,
+    "end": 15.333,
+    "length": 2.767,
+    "frame": "c_0002.jpg"
+  },
+  {
+    "shot": 4,
+    "start": 15.333,
+    "end": 18.233,
+    "length": 2.9,
+    "frame": "c_0003.jpg"
+  },
+  {
+    "shot": 5,
+    "start": 18.233,
+    "end": 21.5,
+    "length": 3.267,
+    "frame": "c_0004.jpg"
+  },
+  {
+    "shot": 6,
+    "start": 21.5,
+    "end": 23.8,
+    "length": 2.3,
+    "frame": "c_0005.jpg"
+  },
+  {
+    "shot": 7,
+    "start": 23.8,
+    "end": 25.633,
+    "length": 1.833,
+    "frame": "c_0006.jpg"
+  },
+  {
+    "shot": 8,
+    "start": 25.633,
+    "end": 27.5,
+    "length": 1.867,
+    "frame": "c_0007.jpg"
+  },
+  {
+    "shot": 9,
+    "start": 27.5,
+    "end": 30.7,
+    "length": 3.2,
+    "frame": "c_0008.jpg"
+  },
+  {
+    "shot": 10,
+    "start": 30.7,
+    "end": 34.667,
+    "length": 3.967,
+    "frame": "c_0009.jpg"
+  },
+  {
+    "shot": 11,
+    "start": 34.667,
+    "end": 40.111,
+    "length": 5.444,
+    "frame": "c_0010.jpg"
+  }
+]

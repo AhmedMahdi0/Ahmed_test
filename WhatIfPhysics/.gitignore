@@ -1,0 +1,9 @@
+# Regenerable with Tools/reference_kit.py
+Reference/analysis/frames/
+Reference/analysis/cuts/
+Reference/analysis/audio.wav
+# Regenerable with Tools/export_preview_glb.py
+Characters/Preview/*.glb
+# Blender backups and Python caches
+*.blend1
+__pycache__/

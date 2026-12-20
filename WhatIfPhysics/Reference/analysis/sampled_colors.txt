@@ -1,0 +1,4 @@
+t=9.9s: merchant_skin_lit=#FCDAA2 merchant_skin_side=#D79B71 fez=#AC8873 vest=#CD9268 gold_trim=#C08963 shirt=#CACAC6 mustache=#13040C crate=#6F422D cobble=#8D6957 banner_purple=#5D218A banner_coin=#5C1E8B castle_stone=#B7A37F sky=#B9D7FF tree=#34301A
+t=15.6s: porter_skin=#1D0E1D porter_cap=#AB9679 porter_stripe_white=#855234 porter_stripe_orange=#FFFEFF eye_white=#AA704E lamp=#FEFFDB door_wood=#4D3125
+t=31.0s: vizier_cone=#C08D79 vizier_tip=#675F53 vizier_beard=#5B4A44 vizier_band_green=#4A312E vizier_gold=#86523A vizier_brow=#462B22 vizier_hand=#EAE1C5
+t=36.9s: beanie_red=#D83041 beanie_skin=#D2D1DF beanie_blue_band=#14325B king_skin=#FFFFEA king_fur=#FFF6EB king_purple=#270F4B crown_gold=#866416 fountain_water=#B29F7E

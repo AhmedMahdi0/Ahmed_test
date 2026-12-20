@@ -1,0 +1,22 @@
+{
+  "duration": 40.110975,
+  "width": 720,
+  "height": 1278,
+  "fps": 30.0,
+  "video_codec": "h264",
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2
+  },
+  "loudness": {
+    "integrated_lufs": -13.4,
+    "lra_lu": 1.6
+  },
+  "shots": {
+    "count": 11,
+    "avg_len": 3.65,
+    "min_len": 1.833,
+    "max_len": 7.067
+  }
+}
