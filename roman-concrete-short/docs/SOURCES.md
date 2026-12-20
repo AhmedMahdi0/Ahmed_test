@@ -1,8 +1,21 @@
 # Sources and claim record
 
-The direct pages (pmc.ncbi.nlm.nih.gov, news.mit.edu, nature.com) were blocked by this build machine's
-network policy, so the claims below were checked through web-search summaries of those pages.
-Re-check against the full texts before public release.
+Access during production:
+- MIT News (source 2) was read in full. The passages behind the script are quoted below.
+- PMC (source 1) served a reCAPTCHA page and nature.com (source 3) redirected to a sign-in host, so those two
+  were checked only through web-search summaries. Re-check them against the full texts before public release.
+
+Key passages from source 2 (MIT News):
+- "remains have survived for two millennia" -> "nearly two thousand years"
+- clasts "Previously disregarded as merely evidence of sloppy mixing practices, or poor-quality raw materials"
+- "the exothermic reaction produced by using quicklime instead of, or in addition to, the slaked lime"
+- "tiny cracks ... can preferentially travel through the high-surface-area lime clasts. This material can then react
+  with water, creating a calcium-saturated solution, which can recrystallize as calcium carbonate and quickly fill
+  the crack" ("as the team proposed")
+- "samples of hot-mixed concrete that incorporated both ancient and modern formulations, deliberately cracked them
+  ... Within two weeks the cracks had completely healed and the water could no longer flow. An identical chunk of
+  concrete made without quicklime never healed"
+- "pozzolanic material such as volcanic ash from the area of Pozzuoli" 
 
 | # | Source | Used for |
 |---|--------|----------|
