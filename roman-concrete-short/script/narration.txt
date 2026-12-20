@@ -1,0 +1,41 @@
+THE ANCIENT CONCRETE THAT REFUSED TO DIE  -  narration script v1
+Target: ~45 s, vertical 1080x1920, 30 fps, 8-bit pixel art.
+One line = one voiced segment (scriptLines) = one caption beat.
+[curious] is a delivery tag for the voice engine; it is not spoken or captioned.
+
+SCENE 1 - HOOK (wall close-up)
+01  [curious] How is it possible that some Roman concrete has survived for nearly two thousand years?
+
+SCENE 2 - CONSTRUCTION SITE
+02  Roman builders mixed volcanic ash, lime, water and broken stone.
+03  The ash reacts with the lime, binding it all together.
+
+SCENE 3 - MIXING CLOSE-UP
+04  Research suggests some was made by hot mixing, with quicklime.
+05  Quicklime heats up fiercely when it meets water.
+06  That may explain these tiny white lumps: lime clasts.
+
+SCENE 4 - CROSS-SECTION / SELF-HEALING
+07  Here's the clever bit.
+08  When a small crack reaches a clast, water seeps in.
+09  It dissolves calcium, and new mineral can form, sealing the gap.
+10  In lab tests on replicas, small cracks sealed within two weeks.
+11  It won't fix big damage, and recipes varied.
+
+SCENE 5 - FINAL REVEAL
+12  But sometimes, the secret to lasting longer was hidden inside the material itself.
+
+On-screen end card (not spoken): ANCIENT ENGINEERING. REMARKABLE SCIENCE.
+
+Claim check (see docs/SOURCES.md):
+- "nearly two thousand years": Privernum city-wall samples studied in Seymour et al. 2023 are ~2,000 years old.
+- ash + lime reaction: pozzolanic (volcanic ash) reaction with lime is the binder of Roman concrete.
+- "Research suggests ... hot mixing, with quicklime": Seymour et al. 2023 proposal; Pompeii site study 2025
+  gives the clearest evidence yet; a 2025 Science Advances study notes the deliberate-hot-mixing reading is
+  not settled -> worded as "suggests" / "some" / "may explain".
+- quicklime + water is strongly exothermic (well established).
+- crack -> clast -> water -> dissolved calcium -> recrystallises (calcium carbonate) and fills the crack:
+  the researchers' proposed mechanism, demonstrated on modern hot-mixed replicas.
+- "small cracks sealed within two weeks": MIT News - cracks (up to 0.5 mm) in hot-mixed replicas healed
+  within two weeks and water could no longer flow; quicklime-free control never healed.
+- limits stated: small cracks only; recipes varied.
