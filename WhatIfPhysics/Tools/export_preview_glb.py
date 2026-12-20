@@ -20,7 +20,7 @@ EXPRESSIONS = {
     "default": {},
     "surprised": {"mouth": 3, "lid": 0.0, "brow_angle": -0.15, "brow_raise": 0.8, "eye_mode": 0},
     "angry": {"mouth": 4, "lid": 0.15, "brow_angle": 0.45, "brow_raise": -0.3, "eye_mode": 0},
-    "laugh": {"mouth": 5, "eye_mode": 1, "blush": 1.0, "brow_raise": 0.4, "brow_angle": -0.1},
+    "laugh": {"mouth": 5, "eye_mode": 1, "blush": 1.0, "tears": 1.0, "brow_raise": 0.4, "brow_angle": -0.1},
     "worried": {"mouth": 2, "lid": 0.0, "brow_angle": -0.35, "brow_raise": 0.3, "eye_mode": 0},
 }
 
@@ -35,7 +35,7 @@ for path in sorted(glob.glob(os.path.join(CH, "CH_*.blend"))):
                 if not fc.driver.is_valid:
                     bad_drivers += 1
                     print("INVALID DRIVER", ob.name, fc.data_path, fc.driver.expression)
-    base = {k: rig[k] for k in ("mouth", "lid", "brow_angle", "brow_raise", "eye_mode", "blush")}
+    base = {k: rig[k] for k in ("mouth", "lid", "brow_angle", "brow_raise", "eye_mode", "blush", "tears")}
     costumes = [c.split("=")[1] for c in rig["costume_names"].split(", ")]
     for ci, cname in enumerate(costumes):
         for ename, vals in EXPRESSIONS.items():
@@ -54,6 +54,7 @@ for path in sorted(glob.glob(os.path.join(CH, "CH_*.blend"))):
             bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_visible=True,
                                       export_apply=True, export_animations=False,
                                       export_skins=False, export_yup=True,
+                                      export_rest_position_armature=False,
                                       export_morph=False)  # bake current shape-key mix
             print("exported", out)
 print("invalid drivers:", bad_drivers)

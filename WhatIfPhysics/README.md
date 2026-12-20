@@ -8,7 +8,7 @@
 | 1. تحليل الفيديو المرجعي | ✅ `Brand/01_Reference_Analysis.md` |
 | 2. تحليل Lemo-Opuscar | ✅ `Brand/02_LemoOpuscar_Analysis.md` |
 | 3. الدليل البصري | 🟡 v0.2 للمراجعة: `Brand/03_Visual_Identity_Bible.md` |
-| 4. النموذج البصري الأولي | 🟡 5 شخصيات معاد بناؤها بزيّين (Kingdom وCity)، **بانتظار اعتمادك**: `Characters/` |
+| 4. النموذج البصري الأولي | 🟡 v2: 5 شخصيات معاد بناؤها بدقة أعلى بزيّين (Kingdom وCity)، **بانتظار اعتمادك**: `Characters/` |
 | 5. خطة نظام الإنتاج | ✅ `Brand/04_Production_System_Plan.md` |
 | فحص Blender 5.0 | ✅ 14/14 على Blender 5.0.1 (`Tools/verify_blender50_api.py`) |
 

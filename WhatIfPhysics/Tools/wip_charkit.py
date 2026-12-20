@@ -56,6 +56,7 @@ CONTROLS = {
     "pupil_y": (0.0, -1.0, 1.0, "Look up/down"),
     "squash": (0.0, -0.5, 0.8, "Squash (-) / stretch (+), volume preserved"),
     "blush": (0.0, 0.0, 1.0, "Cheek blush"),
+    "tears": (0.0, 0.0, 1.0, "Tears of laughter / crying (on when > 0.5)"),
 }
 
 MOUTHS = ["neutral", "smile", "worried", "O", "teeth", "laugh"]
@@ -173,20 +174,57 @@ def cone_profile(r_base, h, r_tip=0.1, round_base=0.12, n=40):
     return pts
 
 
-def rounded_box(name, w, d, h, r, mat, coll, top_scale=1.0, segs=8):
-    """Rounded box standing on z=0; top_scale < 1 tapers it (the king's shape)."""
+def rounded_box(name, w, d, h, r, mat, coll, top_scale=1.0, segs=8, top_scale_y=None, top_shift_y=0.0,
+                smooth_iter=0):
+    """Rounded box standing on z=0. top_scale < 1 tapers it (king, vizier pyramid);
+    top_scale_y tapers depth separately; top_shift_y moves the top backwards (+y)
+    so the front face slopes (the king's loaf). smooth_iter softens it further."""
+    sy = top_scale if top_scale_y is None else top_scale_y
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:
         x, y, z = v.co
-        s = top_scale if z > 0 else 1.0
-        v.co = Vector((x * w * s, y * d * s, (z + 0.5) * h))
+        top = z > 0
+        v.co = Vector((x * w * (top_scale if top else 1.0),
+                       y * d * (sy if top else 1.0) + (top_shift_y if top else 0.0),
+                       (z + 0.5) * h))
     bmesh.ops.bevel(bm, geom=list(bm.edges), offset=r, segments=segs, profile=0.5,
                     affect="EDGES", clamp_overlap=True)
     # one subdivision pass rounds the faces a little (toy look)
     bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=1, use_grid_fill=True,
                               use_smooth_even=False, smooth=0.0)
+    if smooth_iter:
+        bottom = [v for v in bm.verts if v.co.z > 1e-4]
+        bmesh.ops.smooth_vert(bm, verts=bottom, factor=0.5, repeat=smooth_iter,
+                              use_axis_x=True, use_axis_y=True, use_axis_z=True)
     return _new_obj(name, bm, mat, coll)
+
+
+def tube(name, pts, radius, mat, coll, res=6):
+    """A thin round tube along a 3D polyline (tassel cord, spear shaft...)."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 3
+    cu.use_fill_caps = True
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(sp.bezier_points, pts):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    cu.resolution_u = res
+    tmp = bpy.data.objects.new(name + "_tmp", cu)
+    coll.objects.link(tmp)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(cu)
+    me.name = name
+    me.shade_smooth()
+    ob = bpy.data.objects.new(name, me)
+    ob.data.materials.append(mat)
+    coll.objects.link(ob)
+    return ob
 
 
 def uv_ball(name, radius, mat, coll, scale=(1, 1, 1), segs=32, rings=16):
@@ -317,6 +355,26 @@ def stroke_strip(path, width, n=24, taper=(1.0, 1.0)):
     return verts, faces
 
 
+def offset_poly(pts, d):
+    """Grow a closed 2D polygon outward by d (mitred corners): ink rims for decals."""
+    n = len(pts)
+    area = sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
+    sgn = 1.0 if area > 0 else -1.0          # counter-clockwise -> outward normal is (dy, -dx)
+    out = []
+    for i in range(n):
+        p0, p1, p2 = Vector((*pts[i - 1], 0)), Vector((*pts[i], 0)), Vector((*pts[(i + 1) % n], 0))
+        e1, e2 = (p1 - p0).normalized(), (p2 - p1).normalized()
+        n1 = Vector((e1.y, -e1.x, 0)) * sgn
+        n2 = Vector((e2.y, -e2.x, 0)) * sgn
+        m = (n1 + n2)
+        if m.length < 1e-6:
+            m = n1
+        m.normalize()
+        k = d / max(0.35, m.dot(n1))
+        out.append((p1.x + m.x * k, p1.y + m.y * k))
+    return out
+
+
 def rotate2d(pts, ang, cx=0.0, cz=0.0):
     c, s_ = math.cos(ang), math.sin(ang)
     return [(cx + (x - cx) * c - (z - cz) * s_, cz + (x - cx) * s_ + (z - cz) * c) for x, z in pts]
@@ -390,26 +448,35 @@ class Face:
         sw.use_positive_direction = True
         sw.wrap_mode = "OUTSIDE_SURFACE"
         sw.offset = (0.004 + 0.0035 * depth) * self.s
+        # shade like the skin underneath: copy the surface's normals onto the decal,
+        # so flat decals (and skin-coloured lids) don't show as darker patches
+        dt = ob.modifiers.new("SkinNormals", "DATA_TRANSFER")
+        dt.object = target
+        dt.use_loop_data = True
+        dt.data_types_loops = {"CUSTOM_NORMAL"}
+        dt.loop_mapping = "POLYINTERP_NEAREST"
         ob.visible_shadow = False
         parent_to_bone(ob, self.rig, parent_bone)
         return ob
 
     # ---------------------------------------------------------------- features
-    def eye(self, side, x, z, rx, rz, pupil=0.42, lid_col="#000000"):
+    def eye(self, side, x, z, rx, rz, pupil=0.42, lid_col="#000000", rim_w=0.018, look=(0.0, 0.0)):
+        """look=(dx, dz): rest offset of the pupil as a fraction of the eye (-1..1)."""
         s = self.s
         tag = f"Eye.{side}"
-        rim = self.decal(f"{tag}_Rim", ellipse_pts(rx + 0.012 * s, rz + 0.012 * s), INK, (x, z), 0)
+        rim = self.decal(f"{tag}_Rim", ellipse_pts(rx + rim_w * s, rz + rim_w * s), INK, (x, z), 0)
         white = self.decal(f"{tag}_White", ellipse_pts(rx, rz), EYE_WHITE, (x, z), 1)
         pr = min(rx, rz) * pupil
-        pup = self.decal(f"{tag}_Pupil", ellipse_pts(pr, pr * 1.08), INK, (x, z), 2)
-        hl = self.decal(f"{tag}_Glint", ellipse_pts(pr * 0.32, pr * 0.32, cx=pr * 0.35, cz=pr * 0.4),
+        px, pz = look[0] * (rx - pr) * 0.8, look[1] * (rz - pr) * 0.8
+        pup = self.decal(f"{tag}_Pupil", ellipse_pts(pr, pr * 1.08, cx=px, cz=pz), INK, (x, z), 2)
+        hl = self.decal(f"{tag}_Glint", ellipse_pts(pr * 0.32, pr * 0.32, cx=px + pr * 0.35, cz=pz + pr * 0.4),
                         EYE_WHITE, (x, z), 3)
         for ob in (pup, hl):
             self.drive_offset(ob, {"pupil_x": (rx - pr) * 0.75, "pupil_y": (rz - pr) * 0.6})
         # upper lid (shape key "close"): a skin-coloured cover whose lower edge
         # slides from the top of the eye to the bottom, with an ink edge under it;
         # both stay inside the eye's outline at every value.
-        rxl, rzl, w = rx + 0.014 * s, rz + 0.014 * s, 0.02 * s
+        rxl, rzl, w = rx + (rim_w + 0.006) * s, rz + (rim_w + 0.006) * s, max(0.02, rim_w * 1.3) * s
         n = 24
         xs = [rxl * math.cos(math.pi * i / n) for i in range(n + 1)]          # right -> left
         top = [rzl * math.sin(math.pi * i / n) for i in range(n + 1)]
@@ -435,9 +502,11 @@ class Face:
             self.hide_when(ob, "eye_mode != 0")
         # happy-closed eye: a chevron "<" or ">"
         sign = 1 if side == "L" else -1
-        chev = [(sign * rx * 0.8, rz * 0.7), (-sign * rx * 0.7, 0.0), (sign * rx * 0.8, -rz * 0.7)]
-        ch = self.decal(f"{tag}_Happy", stroke_pts(chev, 0.032 * s, n=8), INK, (x, z), 1)
-        self.hide_when(ch, "eye_mode != 1")
+        # two separate strokes: one bent stroke fills in at the sharp corner
+        tip = (-sign * rx * 0.7, 0.0)
+        for k, end in enumerate(((sign * rx * 0.8, rz * 0.7), (sign * rx * 0.8, -rz * 0.7))):
+            ch = self.decal(f"{tag}_Happy{k}", stroke_pts([end, tip], 0.034 * s, n=6), INK, (x, z), 1 + k)
+            self.hide_when(ch, "eye_mode != 1")
         return white
 
     def brow(self, side, x, z, length, width, arch=0.25, hexcol=INK, max_angle=0.6):
@@ -458,7 +527,7 @@ class Face:
         self.drive_offset(ob, {"brow_raise": 0.06 * s}, axis_only="z")
         return ob
 
-    def mouth_set(self, x, z, w, kinds=None, teeth_rows=2):
+    def mouth_set(self, x, z, w, kinds=None, teeth_rows=2, teeth_cols=4, teeth_h=0.2):
         s = self.s
         kinds = kinds or MOUTHS
         made = []
@@ -475,13 +544,13 @@ class Face:
                 zz = [(-w * 0.45 + w * 0.9 * k / 6, (0.018 if k % 2 else -0.018) * s) for k in range(7)]
                 obs = [self.decal("Mouth_worried", stroke_pts(zz, 0.024 * s, n=4), INK, (x, z), 2)]
             elif kind == "O":
-                obs = [self.decal("Mouth_O", ellipse_pts(w * 0.16, w * 0.22), INK, (x, z), 2),
-                       self.decal("Mouth_O_Inner", ellipse_pts(w * 0.09, w * 0.1, cz=-w * 0.08), "#7A1E2A", (x, z), 3)]
+                obs = [self.decal("Mouth_O", ellipse_pts(w * 0.27, w * 0.34), INK, (x, z), 2),
+                       self.decal("Mouth_O_Inner", ellipse_pts(w * 0.15, w * 0.13, cz=-w * 0.14), "#7A1E2A", (x, z), 3)]
             elif kind == "teeth":
-                hw, hh = w * 0.42, w * 0.2
+                hw, hh = w * 0.42, w * teeth_h
                 box = [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
                 obs = [self.decal("Mouth_teeth", box, INK, (x, z), 2)]
-                cols = 4
+                cols = teeth_cols
                 tw, th = (2 * hw - 0.02 * s) / cols, (2 * hh - 0.02 * s) / teeth_rows
                 for r in range(teeth_rows):
                     for c in range(cols):
@@ -491,9 +560,10 @@ class Face:
                                  (cx + tw * 0.38, cz + th * 0.32), (cx - tw * 0.38, cz + th * 0.32)]
                         obs.append(self.decal(f"Mouth_teeth_{r}{c}", tooth, EYE_WHITE, (x, z), 3))
             elif kind == "laugh":
-                d = ellipse_pts(w * 0.45, w * 0.36, n=30, cz=0.02 * s, a0=math.pi, a1=2 * math.pi)
+                # big open "D" laugh, as in the reference (kid at 27 s, 36 s)
+                d = ellipse_pts(w * 0.62, w * 0.5, n=30, cz=0.03 * s, a0=math.pi, a1=2 * math.pi)
                 obs = [self.decal("Mouth_laugh", d, INK, (x, z), 2),
-                       self.decal("Mouth_laugh_Tongue", ellipse_pts(w * 0.2, w * 0.1, cz=-w * 0.22),
+                       self.decal("Mouth_laugh_Tongue", ellipse_pts(w * 0.3, w * 0.13, cz=-w * 0.32),
                                   "#E0566A", (x, z), 3)]
             for ob in obs:
                 self.hide_when(ob, f"mouth != {i}")
@@ -505,6 +575,18 @@ class Face:
         for side, sx in (("L", x), ("R", -x)):
             ob = self.decal(f"Cheek.{side}", ellipse_pts(r, r * 0.6), hexcol, (sx, z), 1)
             self.hide_when(ob, "blush < 0.05")
+            out.append(ob)
+        return out
+
+    def tears(self, x, z, r, hexcol="#5DB7F0"):
+        """Blue tear drops at the outer corners of the eyes (laughing / crying)."""
+        out = []
+        # classic teardrop: point on top, round at the bottom
+        drop = [(r * math.sin(t) * math.sin(t / 2), r * math.cos(t))
+                for t in [2 * math.pi * k / 28 for k in range(28)]]
+        for side, sx in (("L", x), ("R", -x)):
+            ob = self.decal(f"Tear.{side}", drop, hexcol, (sx, z), 7)
+            self.hide_when(ob, "tears < 0.5")
             out.append(ob)
         return out
 
